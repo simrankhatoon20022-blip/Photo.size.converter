@@ -1,183 +1,92 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head> 
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photo Size Converter - Reduce Photo to 20KB, 50KB, 100KB Online</title>
-<meta name="description" content="Free online photo size converter. Reduce image size to 20KB, 50KB, 100KB or any KB for government forms. Works in your browser, photo is never uploaded.">
-<style> 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, sans-serif; background: #f2f4f8; color: #222; }
-  header { background: #1e2a4a; color: #fff; padding: 16px; text-align: center; }
-  header h1 { font-size: 21px; }
-  header p { font-size: 13px; margin-top: 4px; color: #c9d2ee; }
-  main { max-width: 480px; margin: 0 auto; padding: 14px; }
-  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 14px; }
-  .card h2 { font-size: 18px; margin-bottom: 12px; color: #1e2a4a; }
-  .ad { text-align: center; min-height: 50px; margin: 12px 0; overflow: hidden; }
-  label { display: block; font-size: 14px; margin: 12px 0 5px; color: #555; }
-  input[type=file], input[type=number], select { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccd; border-radius: 8px; background: #fff; }
-  .row { display: flex; gap: 10px; }
-  .row > div { flex: 1; }
-  .btn { width: 100%; margin-top: 16px; padding: 14px; font-size: 18px; border: none; border-radius: 10px; background: #2e7d32; color: #fff; cursor: pointer; }
-  .btn.dl { background: #1565c0; display: none; text-align: center; text-decoration: none; display: none; }
-  .info { margin-top: 14px; padding: 12px; background: #eef2fb; border-radius: 8px; font-size: 15px; line-height: 1.6; display: none; }
-  #preview { max-width: 100%; margin-top: 14px; border-radius: 8px; display: none; border: 1px solid #ddd; }
-  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-  .quick button { padding: 8px 14px; border: 1px solid #1e2a4a; background: #fff; color: #1e2a4a; border-radius: 20px; font-size: 14px; cursor: pointer; }
-  .quick button.sel { background: #1e2a4a; color: #fff; }
-  .faq h3 { font-size: 15px; margin-top: 12px; color: #1e2a4a; }
-  .faq p { font-size: 14px; color: #444; margin-top: 4px; line-height: 1.5; }
-  footer { text-align: center; font-size: 13px; color: #777; padding: 18px; }
+<title>Photo Size Converter - 20KB, 50KB, 100KB</title>
+<meta name="description" content="Free online photo size converter. Reduce photo size in KB in your browser.">
+<!-- Monetag verification meta tag yahan (agar maange) -->
+
+<!-- MONETAG SLOT 1 : Vignette Banner ka code -->
+
 <style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f2f4f8;color:#222}
+header{background:#1e2a4a;color:#fff;padding:18px;text-align:center}
+header h1{font-size:21px}
+main{max-width:480px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px}
+label{display:block;margin:12px 0 5px;font-size:14px}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccd;border-radius:8px}
+.btn{display:block;width:100%;margin-top:16px;padding:14px;font-size:18px;border:0;border-radius:10px;background:#2e7d32;color:#fff;text-align:center;text-decoration:none}
+#dl{display:none;background:#1565c0}
+#info{margin-top:12px;line-height:1.6}
+#preview{max-width:100%;margin-top:12px;display:none}
+</style>
 </head>
 <body>
-
-<header>
-  <h1>&#128247; Photo Size Converter</h1>
-  <p>Reduce photo size in KB &middot; Free &middot; No upload to server</p>
-</header>
-
+<header><h1>📷 Photo Size Converter</h1><p>Your photo is not uploaded to our server</p></header>
 <main>
-
-<div class="ad" id="ad1">
-</div>
-
 <section class="card">
-  <h2>1. Select your photo</h2>
-  <input type="file" id="file" accept="image/*">
-
-  <h2 style="margin-top:18px">2. Target size</h2>
-  <div class="quick" id="quick">
-    <button onclick="setTarget(20,this)">20 KB</button>
-    <button onclick="setTarget(50,this)">50 KB</button>
-    <button onclick="setTarget(100,this)">100 KB</button>
-    <button onclick="setTarget(200,this)">200 KB</button>
-    <button onclick="setTarget(500,this)">500 KB</button>
-  </div>
-  <label>Or type your own size (KB)</label>
-  <input type="number" id="target" placeholder="e.g. 50" min="5">
-
-  <label>Resize width / height (optional, pixels)</label>
-  <div class="row">
-    <div><input type="number" id="w" placeholder="Width" min="20"></div>
-    <div><input type="number" id="h" placeholder="Height" min="20"></div>
-  </div>
-
-  <button class="btn" onclick="convert()">Convert Photo</button>
-  <div class="info" id="info"></div>
-  <img id="preview" alt="Preview">
-  <a class="btn dl" id="dl" download="photo-compressed.jpg">Download Photo</a>
+<label>Select photo</label>
+<input type="file" id="file" accept="image/*">
+<label>Target size</label>
+<select id="target">
+<option value="20">20 KB</option>
+<option value="50" selected>50 KB</option>
+<option value="100">100 KB</option>
+<option value="200">200 KB</option>
+<option value="500">500 KB</option>
+</select>
+<button class="btn" onclick="convert()">Convert Photo</button>
+<div id="info"></div>
+<img id="preview" alt="Preview">
+<a class="btn" id="dl" download="photo.jpg">Download Photo</a>
 </section>
-
-<meta name="monetag" content="9538258a7a83409b4b7300c97271482e">
-<div class="ad" id="ad2">
-</div>
-
-<section class="card faq">
-  <h2>Common questions</h2>
-  <h3>Is my photo uploaded anywhere?</h3>
-  <p>No. Everything happens inside your phone or computer browser. Your photo stays with you.</p>
-  <h3>How do I get a photo under 50 KB?</h3>
-  <p>Choose your photo, tap 50 KB, then press Convert. If it is still too large, also type a smaller width and height.</p>
-  <h3>Which format do I get?</h3>
-  <p>You get a JPG file, which is accepted by most government and exam forms.</p>
+<section class="card">
+<h3>How to use</h3>
+<p>Choose a photo, select the KB size, press Convert, then Download. You get a JPG file.</p>
 </section>
-
-<!-- AD SLOT 3 -->
-<div class="ad" id="ad3">
-</div>
-
-<!-- AD SLOT 4 -->
-<div class="ad" id="ad4">
-</div>
-
-<!-- AD SLOT 5 -->
-<div class="ad" id="ad5">
-</div>
-
 </main>
-
-<footer>&copy; Photo Size Converter. Free online tool.</footer>
-
 <script>
-  const fileInput = document.getElementById('file');
-  const targetInput = document.getElementById('target');
-  const info = document.getElementById('info');
-  const preview = document.getElementById('preview');
-  const dl = document.getElementById('dl');
-
-  function setTarget(kb, btn) {
-    targetInput.value = kb;
-    document.querySelectorAll('#quick button').forEach(b => b.classList.remove('sel'));
-    btn.classList.add('sel');
-  }
-
-  function showInfo(html) { info.style.display = 'block'; info.innerHTML = html; }
-
-  function loadImage(file) {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = URL.createObjectURL(file);
-    });
-  }
-
-  function toBlob(canvas, quality) {
-    return new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
-  }
-
-  async function convert() {
-    const file = fileInput.files[0];
-    const targetKB = parseFloat(targetInput.value);
-    if (!file) { showInfo('Please select a photo first.'); return; }
-    if (!(targetKB >= 5)) { showInfo('Please choose a target size in KB.'); return; }
-
-    showInfo('Working, please wait...');
-    dl.style.display = 'none';
-    preview.style.display = 'none';
-
-    let img;
-    try { img = await loadImage(file); } catch (e) { showInfo('This file could not be read as an image.'); return; }
-
-    let w = parseInt(document.getElementById('w').value) || img.width;
-    let h = parseInt(document.getElementById('h').value) || img.height;
-    if (document.getElementById('w').value && !document.getElementById('h').value) h = Math.round(img.height * w / img.width);
-    if (!document.getElementById('w').value && document.getElementById('h').value) w = Math.round(img.width * h / img.height);
-
-    const targetBytes = targetKB * 1024;
-    let best = null;
-
-    for (let attempt = 0; attempt < 8; attempt++) {
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(20, Math.round(w));
-      canvas.height = Math.max(20, Math.round(h));
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-      let lo = 0.05, hi = 0.95, found = null;
-      for (let i = 0; i < 9; i++) {
-        const mid = (lo + hi) / 2;
-        const blob = await toBlob(canvas, mid);
-        if (blob.size <= targetBytes) { found = blob; lo = mid; } else { hi = mid; }
+const $ = id => document.getElementById(id);
+function convert(){
+  const file = $('file').files[0];
+  if(!file){ $('info').textContent='Please select a photo first.'; return; }
+  $('info').textContent='Working...';
+  $('dl').style.display='none';
+  $('preview').style.display='none';
+  const img = new Image();
+  img.onerror = () => $('info').textContent='This file could not be read.';
+  img.onload = async () => {
+    const max = $('target').value*1024;
+    let w = img.width, h = img.height, blob;
+    for(let i=0;i<20;i++){
+      const c = document.createElement('canvas');
+      c.width = Math.max(1,Math.round(w));
+      c.height = Math.max(1,Math.round(h));
+      const x = c.getContext('2d');
+      x.fillStyle='#fff';
+      x.fillRect(0,0,c.width,c.height);
+      x.drawImage(img,0,0,c.width,c.height);
+      for(let q=0.92;q>=0.4;q-=0.08){
+        blob = await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+        if(blob.size<=max) break;
       }
-      if (found) { best = found; break; }
-      w = w * 0.8; h = h * 0.8;
+      if(blob.size<=max) break;
+      w*=0.85; h*=0.85;
     }
-
-    if (!best) { showInfo('Could not reach that size. Try a larger target or smaller width and height.'); return; }
-
-    const url = URL.createObjectURL(best);
-    preview.src = url;
-    preview.style.display = 'block';
-    dl.href = url;
-    dl.style.display = 'block';
-    showInfo('Original: <b>' + Math.round(file.size / 1024) + ' KB</b><br>New size: <b>' + (best.size / 1024).toFixed(1) + ' KB</b><br>Tap Download Photo below the picture.');
-  }
+    if(blob.size>max){ $('info').textContent='Could not reach this size.'; return; }
+    const url = URL.createObjectURL(blob);
+    $('preview').src=url; $('preview').style.display='block';
+    $('dl').href=url; $('dl').style.display='block';
+    $('info').textContent='New size: '+(blob.size/1024).toFixed(1)+' KB';
+  };
+  img.src = URL.createObjectURL(file);
+}
 </script>
+
+<!-- MONETAG SLOT 2 : In-Page Push ka code -->
 
 </body>
 </html>
